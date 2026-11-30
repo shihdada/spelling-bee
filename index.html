@@ -114,9 +114,61 @@ input[type=range]{width:180px;accent-color:#c99a00}
 .zt{font-size:.9em;margin-left:.05em;align-self:center}
 .wi .z{font-size:19px;line-height:1.5}
 .kbmic{background:var(--comb);border-radius:16px;padding:12px 16px;text-align:left;width:min(440px,100%);font-size:16px}
-.kbmic ol{margin:6px 0 4px;padding-left:22px}.kbmic li{margin:3px 0}
+.kbmic ol{margin:6px 0 4px;padding-left:22px}
+.kbmic{order:3}.judge{order:4}
+@media(min-width:700px) and (max-height:900px){.kbmic ol li:first-child{display:none}.kbmic{padding:8px 14px}.kbmic ol{margin:2px 0}}.kbmic li{margin:3px 0}
 .type input{font-size:22px;min-height:56px}
+.dot.p{background:#e03131}
+.note .btn:not(.pri){background:var(--bg);border:2px solid var(--line)}
+.chip.pgc{border-color:color-mix(in srgb,var(--pc) 55%,var(--line));color:var(--ink)}
+.chip.pgc.on{background:var(--pc);border-color:var(--pc);color:var(--pt)}
+.pghead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;background:var(--pc);color:var(--pt);border-radius:16px;padding:10px 16px;margin:4px 0 12px;font-weight:800}
+.pghead b{font:800 22px/1.1 "Baloo 2","PingFang TC",sans-serif;margin-right:auto}
+.pghead span{display:inline-flex;align-items:center;gap:4px}
+.pghead .ico{color:inherit}
+#v-list div.wi{border-left:7px solid var(--pc);background:color-mix(in srgb,var(--pc) 10%,var(--bg))}
+#v-list div.wi.tk{background:color-mix(in srgb,var(--ok) 16%,var(--bg));border-color:color-mix(in srgb,var(--ok) 45%,var(--line));border-left-color:var(--pc)}
+#v-list div.wi.tp{background:color-mix(in srgb,#e03131 10%,var(--bg));border-color:color-mix(in srgb,#e03131 35%,var(--line));border-left-color:var(--pc)}
+
+.tg{display:grid;place-items:center;color:var(--mute)}.tg svg{width:24px;height:24px}
+.tg[data-t=k]{background:color-mix(in srgb,var(--ok) 12%,var(--bg));border-color:color-mix(in srgb,var(--ok) 50%,var(--line));color:var(--ok)}
+.tg[data-t=p]{background:color-mix(in srgb,#f08c00 14%,var(--bg));border-color:color-mix(in srgb,#f08c00 55%,var(--line));color:#e8590c}
+.tg.on{color:#fff}
+.ico{display:inline-grid;place-items:center;width:1.25em;height:1.25em;vertical-align:-.22em;margin:0 .15em;font-style:normal}
+.ico svg{width:100%;height:100%}.ico.k{color:var(--ok)}.ico.p{color:#f08c00}
+.chip svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
+.list{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+div.wi{padding:6px 6px 6px 10px}
+.wb{border:0;background:none;display:flex;gap:10px;align-items:center;flex:1;text-align:left;padding:0;min-height:44px;color:inherit}
+.tgs{display:flex;gap:4px;flex:none}
+.tg{border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:4px 8px;font-weight:800;font-size:15px;min-height:44px;min-width:44px}
+.tg.on[data-t=k]{background:var(--ok);border-color:var(--ok);color:#fff}
+.tg.on[data-t=p]{background:#e03131;border-color:#e03131;color:#fff}
+.tg:not(.on){opacity:.85}
 .hide{display:none!important}
+@media(min-width:700px){
+ nav button{font-size:18px;padding:12px 20px}
+ .stage .comb{--s:clamp(30px,calc((100cqi - 8px)/var(--n) - 6px),88px);gap:8px 6px}
+ .word{font-size:clamp(64px,9vw,92px)}
+ .stage .zh{font-size:clamp(34px,4.6vw,46px)}
+ .hint{font-size:17px}
+ .btn{font-size:19px;min-height:56px;padding:12px 24px}
+ .btn svg{width:26px;height:26px}
+ .btn.big{font-size:23px;min-height:66px;padding:14px 32px}
+ .mic{width:120px;height:120px}.mic svg{width:54px;height:54px}
+ .type{width:min(520px,100%)}.type input{font-size:28px;min-height:64px}
+ .kbmic{width:min(520px,100%);font-size:18px}
+ .attempt{font-size:32px}
+ .verdict{font-size:clamp(40px,5vw,52px)}
+ .wi .w{font-size:21px}.wi .z{font-size:20px}
+ .tg{min-width:52px;min-height:52px}.tg svg{width:28px;height:28px}
+}
+@media(min-width:700px) and (max-height:900px){
+ .word{font-size:clamp(56px,7vw,76px);margin:2px 0}
+ .stage .comb{--s:clamp(30px,calc((100cqi - 8px)/var(--n) - 6px),74px);margin:12px auto}
+ .stage{padding:18px 28px}
+ .tools{margin:6px 0 10px}
+}
 </style>
 </head>
 <body>
@@ -148,6 +200,8 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const IC={
+ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="8.5"/></svg>',
+q:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8.4 8.6a3.7 3.7 0 1 1 5.2 3.4c-1 .5-1.6 1.3-1.6 2.4v.6"/><circle cx="12" cy="19.6" r=".9" fill="currentColor" stroke="none"/></svg>',
 spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
 slow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h15a3 3 0 0 0 3-3v-1"/><path d="M5 16a6 6 0 0 1 12 0"/><circle cx="20" cy="10" r="2"/><path d="M7 16v3M15 16v3"/></svg>',
 mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
@@ -165,15 +219,27 @@ function zhH(x){
     const lt=z[0]==='˙',body=lt?z.slice(1):z,tm=/[ˊˇˋ]$/.test(body)?body.slice(-1):'',sy=tm?body.slice(0,-1):body;
     return `<span class="zc"><span>${esc(c)}</span><span class="zy"><span class="zs">${lt?'<i>˙</i>':''}${[...sy].map(y=>`<i>${y}</i>`).join('')}</span>${tm?`<span class="zt">${tm}</span>`:''}</span></span>`}).join('');
 }
+function migrate(){for(const k in S.w){const r=S.w[k];if(r&&!r.t&&r.b>0&&!(r.r+r.x)){r.b=0;r.d=0;delete r.kb;delete r.kd}}}
+migrate();
 const rec=k=>S.w[k]||{b:0,d:0,r:0,x:0};
-const level=k=>{const r=rec(k);return r.b>=4?'m':r.b>=1?(r.x>0&&r.b<2?'x':'l'):''};
+const level=k=>{const r=rec(k);return r.t==='k'?'m':r.t==='p'?'p':r.b>=4?'m':r.b>=1?(r.x>0&&r.b<2?'x':'l'):''};
+const tagOf=k=>rec(k).t||'';
+function setTag(k,t,force){const r=Object.assign({},rec(k));
+  const unk=()=>{if(r.t==='k'){r.b=('kb' in r)?r.kb:(r.r+r.x?r.b:0);r.d=('kd' in r)?r.kd:(r.b?today():0)}delete r.kb;delete r.kd};
+  if(!force&&r.t===t){unk();delete r.t}
+  else{if(r.t==='k'&&t!=='k')unk();
+    if(t==='k'&&r.t!=='k'){r.kb=r.b;r.kd=r.d;r.b=Math.max(r.b,4);r.d=today()+14}
+    else if(t==='p'&&r.b>=1){r.d=Math.min(r.d||today(),today())}
+    r.t=t}
+  S.w[k]=r;save()}
+const tagCount=t=>W.filter(x=>tagOf(x.k)===t).length;
 let dbRef=null,writing=false,dirty=false,syncNote='進度存在這台裝置的瀏覽器';
 function save(){S.updated=Date.now();try{localStorage.setItem('sb-progress',JSON.stringify(S))}catch(e){}dirty=true;clearTimeout(save.t);save.t=setTimeout(push,1500)}
 async function push(){if(!dbRef||writing||!dirty)return;writing=true;dirty=false;try{await dbRef.set(JSON.parse(JSON.stringify(S)))}catch(e){}writing=false;if(dirty)push()}
 function grade(k,ok,first){
   const r=Object.assign({},rec(k));const fresh=r.r+r.x===0;
   if(ok){r.r++;r.b=first?Math.min(5,r.b+1):Math.max(r.b,1);r.d=today()+IV[r.b]}
-  else{r.x++;r.b=1;r.d=today()+1}
+  else{r.x++;r.b=1;r.d=today()+1;if(r.t==='k'){delete r.t;delete r.kb;delete r.kd}}
   if(fresh){if(S.nd.day!==today())S.nd={day:today(),n:0};S.nd.n++}
   S.w[k]=r;save();
 }
@@ -231,7 +297,7 @@ function show(v){view=v;document.querySelectorAll('main>section').forEach(s=>s.c
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
 
 /* ---------- today ---------- */
-function counts(list){let m=0,l=0;(list||W).forEach(x=>{const v=level(x.k);if(v==='m')m++;else if(v)l++});return{m,l,n:(list||W).length}}
+function counts(list){let m=0,l=0;(list||W).forEach(x=>{const v=level(x.k);if(v==='m')m++;else if(rec(x.k).b>=1)l++});return{m,l,n:(list||W).length}}
 function bar(c){return `<div class="bar"><i class="m" style="width:${c.m/c.n*100}%"></i><i class="l" style="width:${c.l/c.n*100}%"></i></div>`}
 function rToday(){
   $('#days').textContent=daysLeft();
@@ -243,7 +309,9 @@ function rToday(){
    <div class="row"><button class="btn pri big" id="go" ${done?'disabled':''}>開始今日任務</button></div>
    <div class="stats"><div class="stat"><b style="color:var(--ok)">${c.m}</b>已熟練</div><div class="stat"><b>${c.l}</b>學習中</div><div class="stat"><b>${c.n-c.m-c.l}</b>還沒學</div></div>
    ${bar(c)}
-   <div class="legend"><span><i class="dot m"></i>已熟練（連續答對多次）</span><span><i class="dot l"></i>學習中</span></div>
+   <div class="legend"><span><i class="dot m"></i>已熟練（連續答對多次）</span><span><i class="dot l"></i>學習中</span><span><i class="dot p"></i>自己標「要多練」</span></div>
+   <div class="note" style="margin-top:6px">孩子自己標記：<i class="ico k">${IC.ok}</i>我會了 <b>${tagCount('k')}</b> 個、<i class="ico p">${IC.q}</i>要多練 <b>${tagCount('p')}</b> 個
+   <div class="row" style="margin-top:8px"><button class="btn" id="gosort">一張一張快速分類</button>${tagCount('p')?`<button class="btn pri" id="gop">練「要多練」的 ${tagCount('p')} 個字</button>`:''}</div></div>
    <h3 style="margin-top:18px">設定</h3>
    <label class="opt">每天新學 <input type="number" id="goal" min="5" max="120" value="${goal()}" style="width:90px"> 個字 <span class="mute small">（建議 ${suggest()} 個，比賽前 4 天學完）</span></label>
    <label class="opt"><input type="checkbox" id="zyo" ${S.zy!==false?'checked':''}> 中文加注音</label>
@@ -253,8 +321,10 @@ function rToday(){
   <div class="card"><h3>每一頁的進度</h3><p class="mute small" style="margin:0 0 8px">點一頁可以直接練那一頁</p><div class="pages">
    ${PAGES.map(p=>{const l=W.filter(x=>x.p.includes(p)),cc=counts(l);return `<button class="pg" data-p="${p}"><span>第 ${p} 頁</span>${bar(cc)}<span>${cc.m}/${cc.n}</span></button>`}).join('')}
   </div></div></div>`;
-  $('#go').onclick=()=>{const d=dueList().map(x=>({k:x.k,isNew:false}));const n=W.filter(x=>rec(x.k).b===0).slice(0,newLeft()).map(x=>({k:x.k,isNew:true}));
+  $('#go').onclick=()=>{const d=dueList().map(x=>({k:x.k,isNew:false}));const n=W.filter(x=>rec(x.k).b===0).sort((a,b)=>(tagOf(b.k)==='p')-(tagOf(a.k)==='p')).slice(0,newLeft()).map(x=>({k:x.k,isNew:true}));
     start({mode:'learn',from:'today',items:interleave(shuffle(d),n)})};
+  $('#gosort').onclick=()=>startSort(W.filter(x=>!tagOf(x.k)));
+  const gp=$('#gop');if(gp)gp.onclick=()=>startPrac(W);
   $('#goal').onchange=e=>{S.goal=Math.max(5,Math.min(120,+e.target.value||0));save();rToday()};
   $('#rate').onchange=e=>{S.rate=+e.target.value;save()};
   $('#zyo').onchange=e=>{S.zy=e.target.checked;save()};
@@ -276,10 +346,14 @@ function rLearn(){
   ${chipRow(learnPages,'lc')}
   <label class="opt"><input type="radio" name="lm" value="smart" ${learnMode==='smart'?'checked':''}> 新字 + 該複習的字（${nNew} 新、${nDue} 到期）</label>
   <label class="opt"><input type="radio" name="lm" value="all" ${learnMode==='all'?'checked':''}> 這幾頁全部重來一遍（${pool.length} 個）</label>
+  <label class="opt"><input type="radio" name="lm" value="prac" ${learnMode==='prac'?'checked':''}> 只練我標「要多練」的字（${pool.filter(x=>tagOf(x.k)==='p').length} 個）</label>
+  <label class="opt"><input type="radio" name="lm" value="sort" ${learnMode==='sort'?'checked':''}> 快速分類：一張一張看，自己選「我會了」或「要多練」（還沒分類 ${pool.filter(x=>!tagOf(x.k)).length} 個）</label>
   <div class="row" style="margin-top:12px"><button class="btn pri big" id="lgo" ${pool.length?'':'disabled'}>開始</button><span class="mute small">已熟練 ${pool.length?c.m:0} / ${pool.length}</span></div></div>`;
   bindChips('lc',learnPages,rLearn);
   document.querySelectorAll('input[name=lm]').forEach(r=>r.onchange=()=>{learnMode=r.value});
   $('#lgo').onclick=()=>{let items;
+    if(learnMode==='sort'){const u=pool.filter(x=>!tagOf(x.k));return startSort(u.length?u:pool)}
+    if(learnMode==='prac'){const p=pool.filter(x=>tagOf(x.k)==='p');if(!p.length){$('#lgo').textContent='這幾頁還沒有標「要多練」的字';return}return startPrac(p)}
     if(learnMode==='all')items=pool.map(x=>({k:x.k,isNew:rec(x.k).b===0}));
     else{const d=shuffle(pool.filter(x=>{const r=rec(x.k);return r.b>=1&&r.d<=today()})).map(x=>({k:x.k,isNew:false}));
       const n=pool.filter(x=>rec(x.k).b===0).map(x=>({k:x.k,isNew:true}));items=interleave(d,n)}
@@ -288,17 +362,19 @@ function rLearn(){
 }
 
 /* ---------- exam setup ---------- */
-let examPages=PAGES.slice(),examN=20,examElim=false;
+let examPages=PAGES.slice(),examN=20,examElim=false,examScope='all';
 function rExam(){
-  const pool=W.filter(x=>x.p.some(p=>examPages.includes(p)));
+  const pool=W.filter(x=>x.p.some(p=>examPages.includes(p))&&(examScope==='all'||(examScope==='nk'?tagOf(x.k)!=='k':tagOf(x.k)==='p')));
   $('#v-exam').innerHTML=`<div class="card"><h2>模擬考</h2><p class="mute" style="margin:0">像比賽一樣：只聽單字發音、不看字，口說拼出來（說單字 → 一個一個說字母 → 再說一次單字）。可以按「再唸一次」「慢慢唸」「中文意思」。</p>
   ${chipRow(examPages,'ec')}
+  <label class="opt">範圍 <select id="esc"><option value="all" ${examScope==='all'?'selected':''}>全部的字</option><option value="nk" ${examScope==='nk'?'selected':''}>不考標「我會了」的字</option><option value="p" ${examScope==='p'?'selected':''}>只考標「要多練」的字</option></select></label>
   <label class="opt">題數 <select id="en">${[10,20,30,50,0].map(n=>`<option value="${n}" ${n===examN?'selected':''}>${n||'全部 '+pool.length} ${n?'題':''}</option>`).join('')}</select></label>
   <label class="opt"><input type="radio" name="el" value="0" ${examElim?'':'checked'}> 練習制：全部考完再看分數</label>
   <label class="opt"><input type="radio" name="el" value="1" ${examElim?'checked':''}> 比賽制：拼錯一個就結束（看能撐幾題）</label>
   <div class="row" style="margin-top:12px"><button class="btn pri big" id="ego" ${pool.length?'':'disabled'}>開始考試</button><span class="mute small">從 ${pool.length} 個字隨機出題</span></div></div>`;
   bindChips('ec',examPages,rExam);
   $('#en').onchange=e=>examN=+e.target.value;
+  $('#esc').onchange=e=>{examScope=e.target.value;rExam()};
   document.querySelectorAll('input[name=el]').forEach(r=>r.onchange=()=>examElim=r.value==='1');
   $('#ego').onclick=()=>{let items=shuffle(pool);if(examN)items=items.slice(0,examElim?pool.length:examN);
     start({mode:'exam',from:'exam',elim:examElim,items:items.map(x=>({k:x.k,isNew:false}))})};
@@ -315,33 +391,46 @@ function rWrong(){
   :`<p class="mute">還沒有錯題。開始背單字或模擬考後，拼錯的字會自動收進來。</p>`}</div>`;
   if(l.length){$('#v-wrong .list').onclick=wordTap;const g=$('#wgo');if(g)g.onclick=()=>start({mode:'learn',from:'wrong',items:shuffle(weak).map(x=>({k:x.k,isNew:false}))})}
 }
-function wordTap(e){const b=e.target.closest('.wi');if(b)playLearn(BY[b.dataset.k].w)}
+function wordTap(e){const b=e.target.closest('[data-k]');if(b)playLearn(BY[b.dataset.k].w)}
 
 /* ---------- word list ---------- */
-let listPage=1,listQ='';
+let listPage=1,listQ='',listF='';
+const PC=Array(12).fill('#ffd43b');
+const PT=p=>'#2a1c08';
 function rList(){
   const q=listQ.trim().toLowerCase();
-  const l=q?W.filter(x=>x.k.includes(q)||x.zh.includes(q)):W.filter(x=>x.p.includes(listPage));
+  const l=(q?W.filter(x=>x.k.includes(q)||x.zh.includes(q)):W.filter(x=>x.p.includes(listPage))).filter(x=>!listF||(listF==='u'?!tagOf(x.k):tagOf(x.k)===listF));
   $('#v-list').innerHTML=`<div class="card"><h2>單字表</h2>
   <div class="row"><input type="text" id="lq" placeholder="搜尋英文或中文" value="${esc(listQ)}" style="flex:1 1 220px"></div>
-  <div class="chips" id="lp">${PAGES.map(p=>`<button class="chip ${!q&&p===listPage?'on':''}" data-p="${p}">第${p}頁</button>`).join('')}</div>
-  <div class="legend"><span><i class="dot"></i>還沒學</span><span><i class="dot l"></i>學習中</span><span><i class="dot x"></i>常錯</span><span><i class="dot m"></i>已熟練</span><span>點單字可以聽發音和拼法</span></div>
-  <div class="list">${l.map(x=>`<button class="wi" data-k="${esc(x.k)}"><i class="dot ${level(x.k)}"></i><div><span class="w">${esc(x.w)}</span><span class="z">${zhH(x)}${x.ab?' · '+esc(x.ab):''}</span></div></button>`).join('')||'<p class="mute">找不到這個字</p>'}</div></div>`;
+  <div class="chips" id="lp">${PAGES.map(p=>`<button class="chip pgc ${!q&&p===listPage?'on':''}" style="--pc:${PC[p-1]};--pt:${PT(p)}" data-p="${p}">第${p}頁</button>`).join('')}</div>
+  ${q?'':(()=>{const all=W.filter(x=>x.p.includes(listPage));return `<div class="pghead" style="--pc:${PC[listPage-1]};--pt:${PT(listPage)}"><b>第 ${listPage} 頁</b><span>${all.length} 個字</span><span><i class="ico">${IC.ok}</i>${all.filter(x=>tagOf(x.k)==='k').length}</span><span><i class="ico">${IC.q}</i>${all.filter(x=>tagOf(x.k)==='p').length}</span></div>`})()}
+  <div class="chips" id="lf">${[['','全部'],['k',IC.ok+'我會了'],['p',IC.q+'要多練'],['u','還沒分類']].map(([v,t])=>`<button class="chip ${listF===v?'on':''}" data-f="${v}">${t}</button>`).join('')}</div>
+  <div class="row" style="margin-bottom:10px"><button class="btn" id="lsort" ${l.some(x=>!tagOf(x.k))?'':'disabled'}>一張一張快速分類${q?'':'第'+listPage+'頁'}</button></div>
+  <p class="mute small" style="margin:0 0 10px">點單字聽發音。右邊按 <i class="ico k">${IC.ok}</i> 表示我會了，按 <i class="ico p">${IC.q}</i> 表示要多練；再按一次可以取消</p>
+  <div class="list">${l.map(x=>{const t=tagOf(x.k);return `<div class="wi ${t?'t'+t:''}" style="--pc:${PC[x.p[0]-1]}" data-k="${esc(x.k)}"><button class="wb"><div><span class="w">${esc(x.w)}</span><span class="z">${zhH(x)}${x.ab?' · '+esc(x.ab):''}</span></div></button><span class="tgs"><button class="tg ${t==='k'?'on':''}" data-t="k" aria-label="我會了" title="我會了">${IC.ok}</button><button class="tg ${t==='p'?'on':''}" data-t="p" aria-label="要多練" title="要多練">${IC.q}</button></span></div>`}).join('')||'<p class="mute">沒有符合的字</p>'}</div></div>`;
   $('#lp').onclick=e=>{const b=e.target.closest('.chip');if(b){listPage=+b.dataset.p;listQ='';rList()}};
   const inp=$('#lq');inp.oninput=()=>{listQ=inp.value;clearTimeout(rList.t);rList.t=setTimeout(()=>{rList();const n=$('#lq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
-  $('#v-list .list').onclick=wordTap;
+  function updHead(){const h=$('#v-list .pghead');if(!h)return;const all=W.filter(x=>x.p.includes(listPage));const sp=h.querySelectorAll('span');sp[1].lastChild.textContent=all.filter(x=>tagOf(x.k)==='k').length;sp[2].lastChild.textContent=all.filter(x=>tagOf(x.k)==='p').length}
+  $('#lf').onclick=e=>{const b=e.target.closest('.chip');if(b){listF=b.dataset.f;rList()}};
+  $('#lsort').onclick=()=>{const u=l.filter(x=>!tagOf(x.k));if(u.length)startSort(u)};
+  $('#v-list .list').onclick=e=>{const card=e.target.closest('.wi');if(!card)return;const k=card.dataset.k;
+    const tg=e.target.closest('.tg');
+    if(tg){setTag(k,tg.dataset.t);const t=tagOf(k);card.querySelectorAll('.tg').forEach(b=>b.classList.toggle('on',b.dataset.t===t));card.classList.toggle('tk',t==='k');card.classList.toggle('tp',t==='p');updHead();return}
+    if(e.target.closest('.wb'))playLearn(BY[k].w)};
 }
 
 /* ---------- practice stage ---------- */
 let sess=null;
 function start(o){sess=Object.assign({i:0,phase:'',ok:0,bad:[],tried:{},showZh:false},o);sess.total=o.items.length;show('stage');enter()}
 const cur=()=>sess.items[sess.i];
+function startSort(list){if(!list.length)return;start({mode:'sort',from:view==='stage'?'today':view,items:list.map(x=>({k:x.k,isNew:false})),sorted:{}})}
+function startPrac(list){const p=list.filter(x=>tagOf(x.k)==='p');if(!p.length)return;start({mode:'learn',from:view,items:shuffle(p).map(x=>({k:x.k,isNew:rec(x.k).b===0}))})}
 function enter(){
   const it=cur();if(!it)return finish();
-  sess.phase=it.isNew&&!sess.tried[it.k]?'show':'test';sess.ans='';sess.live='';sess.typed='';sess.showZh=sess.mode!=='exam';sess.last=null;
+  sess.phase=sess.mode==='sort'?'sort':it.isNew&&!sess.tried[it.k]?'show':'test';sess.ans='';sess.live='';sess.typed='';sess.showZh=sess.mode!=='exam';sess.last=null;
   renderStage();
   const w=BY[it.k].w;
-  if(sess.phase==='show')playLearn(w);else playWord(w);
+  if(sess.phase==='show'||sess.phase==='sort')playLearn(w);else playWord(w);
 }
 function cells(w,fill,cls){
   const t=w.split('');let li=0;
@@ -356,7 +445,15 @@ function renderStage(){
     body=`<p class="hint">新單字 · 第 ${x.p.join('、')} 頁</p><div class="word">${esc(w)}</div><div class="zh">${zhH(x)}</div><p class="hint">${x.ab?esc(x.ab)+' · ':''}跟著唸：單字 → 字母 → 單字</p>
     ${cells(w,true)}
     <div class="tools"><button class="btn" id="again">${IC.spk}再聽一次</button><button class="btn" id="slow">${IC.slow}慢慢拼</button></div>
-    <button class="btn pri big" id="ready">記住了，蓋起來考我</button>`;
+    <button class="btn pri big" id="ready">記住了，蓋起來考我</button>
+    <div style="margin-top:12px"><button class="btn" id="iknow" style="min-height:44px;font-size:15px">這個字我早就會了，標成${IC.ok}跳過</button></div>`;
+  }else if(sess.phase==='sort'){
+    body=`<p class="hint">自己分類 · 第 ${x.p.join('、')} 頁</p><div class="word">${esc(w)}</div><div class="zh">${zhH(x)}</div>
+    ${cells(w,true)}
+    <div class="tools"><button class="btn" id="again">${IC.spk}再聽一次</button><button class="btn" id="slow">${IC.slow}慢慢拼</button></div>
+    <p class="hint">這個字你會不會拼？</p>
+    <div class="row" style="justify-content:center"><button class="btn ok big" id="sk">${IC.ok}我會了</button><button class="btn big" id="sp" style="background:#f08c00;color:#fff">${IC.q}要多練</button></div>
+    <div style="margin-top:10px"><button class="btn" id="ss" style="min-height:40px;font-size:15px">先跳過</button></div>`;
   }else if(sess.phase==='test'){
     const fill=(sess.live||'').split('');
     body=`<p class="hint">${sess.mode==='exam'?'聽單字，拼出來':'蓋起來了，拼拼看'}</p>
@@ -395,10 +492,13 @@ function bindStage(){
   on('again',()=>sess.phase==='test'?playWord(w):playLearn(w));
   on('slow',()=>sess.phase==='test'?playWord(w,true):playLearn(w,true));
   on('ready',()=>{sess.phase='test';renderStage();playWord(w)});
+  on('iknow',()=>{setTag(it.k,'k',true);sess.tried[it.k]=true;sess.known=(sess.known||0)+1;sess.i++;enter()});
+  const sortPick=t=>{if(t)setTag(it.k,t,true);sess.sorted[it.k]=t||'';sess.tried[it.k]=true;sess.i++;enter()};
+  on('sk',()=>sortPick('k'));on('sp',()=>sortPick('p'));on('ss',()=>sortPick(''));
   on('zhb',()=>{sess.showZh=true;renderStage()});
   on('mic',micClick);
   on('tgo',()=>{const v=typedLetters($('#typ').value,w);if(v)judge(v===norm(w),v,'type')});
-  const ti=$('#typ');if(ti){ti.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#tgo').click()}};ti.oninput=()=>{sess.typed=ti.value;const v=typedLetters(ti.value,w);fillCells(v);if(v&&v===norm(w))setTimeout(()=>{if(sess&&sess.phase==='test')judge(true,v,'type')},500)}}
+  const ti=$('#typ');if(ti){ti.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#tgo').click()}};ti.onfocus=()=>setTimeout(()=>ti.scrollIntoView({block:'center',behavior:'smooth'}),350);ti.oninput=()=>{sess.typed=ti.value;const v=typedLetters(ti.value,w);fillCells(v);if(v&&v===norm(w))setTimeout(()=>{if(sess&&sess.phase==='test')judge(true,v,'type')},500)}}
   on('jok',()=>judge(true,'','judge'));on('jno',()=>judge(false,'','judge'));
   on('fix',()=>{const L=sess.last;S.w[L.k]=L.prev;if(L.prev===undefined)delete S.w[L.k];sess.bad=sess.bad.filter(k=>k!==L.k);
     if(L.requeued)sess.items.splice(L.requeued,1);sess.ended=false;sess.tried[L.k]=L.wasTried;judge(true,L.att,'fix')});
@@ -422,6 +522,15 @@ function finish(early){
   const s=sess;if(!s)return show('today');
   const answered=Object.keys(s.tried).length;
   if(!answered){return show(s.from)}
+  if(s.mode==='sort'){
+    const ks=Object.keys(s.sorted),nk=ks.filter(k=>s.sorted[k]==='k').length,pk=ks.filter(k=>s.sorted[k]==='p');
+    $('#v-stage').innerHTML=`<div class="stage"><h2>分類好了</h2><div class="verdict ok" style="font-size:clamp(28px,6vw,44px)"><i class="ico k">${IC.ok}</i>${nk} 個 · <i class="ico p">${IC.q}</i>${pk.length} 個</div>
+    <p class="mute">標「我會了」的字之後很少再出現；標「要多練」的字會優先練習。隨時可以在「單字表」改。</p>
+    <div class="row" style="justify-content:center">${pk.length?`<button class="btn pri big" id="rp">馬上練這 ${pk.length} 個字</button>`:''}<button class="btn big" id="home">回首頁</button></div></div>`;
+    sess=null;$('#home').onclick=()=>show('today');
+    const rp=$('#rp');if(rp)rp.onclick=()=>start({mode:'learn',from:'learn',items:shuffle(pk).map(k=>({k,isNew:rec(k).b===0}))});
+    return;
+  }
   const bad=s.bad.map(k=>BY[k]);
   const exam=s.mode==='exam';
   const score=exam?(s.elim?`連續答對 ${s.ok} 題`:`${s.ok} / ${answered}`):`練了 ${answered} 個字`;
@@ -482,7 +591,7 @@ rToday();
     const id=await u.id();if(!id)return;
     dbRef=db.doc('data/users/'+id+'/progress');
     const snap=await dbRef.get();
-    if(snap.exists){const r=snap.data();if(r&&r.w&&(r.updated||0)>(S.updated||0)){S=Object.assign({w:{},goal:0,rate:.9,nd:{day:0,n:0}},JSON.parse(JSON.stringify(r)));try{localStorage.setItem('sb-progress',JSON.stringify(S))}catch(e){}}
+    if(snap.exists){const r=snap.data();if(r&&r.w&&(r.updated||0)>(S.updated||0)){S=Object.assign({w:{},goal:0,rate:.9,nd:{day:0,n:0}},JSON.parse(JSON.stringify(r)));migrate();try{localStorage.setItem('sb-progress',JSON.stringify(S))}catch(e){}}
       else if((S.updated||0)>(r.updated||0)){dirty=true;push()}}
     else if(S.updated){dirty=true;push()}
     syncNote='進度已存到你的帳號，換電腦或平板打開也會接著練';
